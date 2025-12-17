@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "473319249019",
+    "project_id": "focus-qr",
+    "storage_bucket": "focus-qr.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:473319249019:android:a4839cbb67473560653ede",
+        "android_client_info": {
+          "package_name": "com.orderqr.mobile"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "473319249019-qgetdsavp4rgiaiqmbfqqnp9ebminc01.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.orderqr.mobile",
+            "certificate_hash": "c81c0c6207674b91bfe6383df6aa133dd659a90e"
+          }
+        },
+        {
+          "client_id": "473319249019-qcf7ichcssu7p1m0ckbtu954eoop57ss.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBkfZXYARz9a2uMU4lHKvOsPxQjwqFT9Nk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "473319249019-bpvdq8vbatbj122em1relduo1e0igmdd.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "473319249019-avh6443b2q62gnkaark2kj0jrauvqthg.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.orderqr.mobile"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

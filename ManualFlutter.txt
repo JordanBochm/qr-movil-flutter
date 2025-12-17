@@ -1,0 +1,1168 @@
+
+
+
+
+
+
+Manual de Programación Flutter
+
+
+
+ElaboróRevisóAutorizóEros Angeles Mercado.
+Alfonso Angel García Hernández.
+Emilio Gómez Camacho.
+Sergio Pavel Pelayo Almazán.
+Erick Alan De La Cruz Mendoza.
+Uriel Mejía Espinosa.
+Daniel Yair Mendoza Álvarez.Mauro Sánchez Sánchez.
+Cambios de VersiónNo. de revisiónFecha de actualizaciónDescripción breve del cambio.117/09/2025Creación del documento.218/09/2025Corrección sección backend y estándares de interfaz.303/11/2025Se corrigieron todas las secciones ajustándolas al manual de Laravel.
+Índice de Contenido
+1. Introducción del manual de programación	8
+1.1. Requisitos previos de software	8
+1.1.1. Framework principal	8
+1.1.2. Lenguaje base y gestor de dependencias	9
+1.1.4. Entorno de desarrollo	10
+2. Estructura del Proyecto en Flutter	11
+2.1. Jerarquía de carpetas y archivos principales	11
+2.2. Organización y almacenamiento de archivos	12
+2.3. Estructura interna de /core	12
+2.3. Estructura interna de /features	13
+2.3. Lineamientos para module_name	14
+3.5. Archivos barril (Barrel files)	14
+3.5.1. Estrucutra presentation/	15
+3. Estándares de Nomenclatura y Estilo de Código	16
+3.1. Convenciones generales de codificación	16
+3.1.1. Uso de llaves de inicio de código	17
+3.2. Identificación de proyectos (prefijos)	19
+3.3. Nombres en Dart	20
+3.4. Nombres en Vistas	20
+4. Estándares de Documentación	21
+4.1. Estructura y contenido de la cabecera de prólogo en archivos	21
+4.2. Estilo de comentarios en Flutter	22
+4.3. Convenciones de versionado (semántico)	23
+5. Estructuras de Control y Prácticas de Programación	24
+5.1. Condicionales (if, else, switch)	24
+5.2. Ciclos (for, foreach, while, do-while)	25
+5.3. Aplicación en Flutter UI	25
+5.3.1. List.generate	25
+5.3.2 ListView.builder	26
+5.3. Uso de colecciones y funciones de alto orden en lugar de bucles manuales	26
+5.4. Reglas de estilo para anidamientos y claridad del código	27
+5.5. Funciones y Clases	27
+6. Lógica de dominio, datos y servicios en el cliente Flutter	29
+6.1. Arquitectura MVVM en Flutter	30
+6.2. Modelos y Entidades de Datos	30
+6.3. Manejo de excepciones	31
+6.4. Internacionalización (i18n)	32
+6.4.1. Alcance y política	32
+6.4.2. Dependencias y configuración base	33
+6.4.3. Configuración de l10n.yaml (oficial, sin synthetic-package)	34
+6.4.4. Convención de llaves (keys)	35
+6.4.5. Ejemplo de archivos .arb	36
+6.4.6. Inicialización en la app	37
+6.4.7. Validaciones y calidad	38
+6.4.8. Automatización y CI (Continuous Integration)	38
+6.5. Cliente http	38
+6.6 Errores y logs	39
+7. Frontend Estándares	40
+7.1. Distribución de pantalla	40
+7.1.1. Menu principal	40
+7.1.2. Menu lateral (Drawer o NavigationRail):	41
+7.1.3. Tablas (DataTables y listas estructuradas)	42
+7.1.3.1 Reglas de diseño para tablas	42
+7.1.4. Formularios	44
+7.1.4.1. Reglas de diseño para formularios	44
+7.1.4.2. Comportamiento general	46
+7.2. Fuente	47
+7.3. Iconos	47
+7.3.1. Reglas de Implementación	48
+7.3.2. Catálogo Extendido de Iconos Estándar	49
+7.3.3. Widget institucional	62
+7.3.4. Colores de íconos según superficie y contexto	65
+7.4. Tipos de notificaciones	67
+7.4.1. Contenido textual y tono	74
+7.4.2. Reglas de consistencia	74
+7.4.3. Cuándo usar cada tipo de notificación	74
+7.5.	Estándar de tamaños para componentes	75
+7.5.1.	Botones y acciones principales	75
+7.5.2.  Campos de texto e inputs	77
+7.5.3.	Selectores, toggles y controles binarios	78
+7.5.4.	Tarjetas, contenedores y áreas informativas	79
+7.5.5.	Avatares	80
+7.6.	Mapeo de acciones, variantes y colores en componentes	81
+7.7. Estándares de diseño de interfaz	83
+7.7.1. Paleta de colores institucional	83
+8.0. Proyectos externos al CETAM	86
+
+
+
+
+Índice de Figuras
+Figura 1 Estructura de carpetas y archivos en Flutter	11
+Figura 2 Carpetas principales	12
+Figura 3 Subestructura directorio core	12
+Figura 4 Subestructura directorio features	13
+Figura 5 Subestructura presentation	15
+Figura 6 Muestra de comentario de longitud excedida	17
+Figura 7 Llave de inicio clases y metodos	18
+Figura 8 Llave de inicio estructuras de control	18
+Figura 9 Llave de cierre	18
+Figura 10 Claves uso correcto	19
+Figura 11 Cabecera prologo formato	21
+Figura 12 Cabecera de prologo lleno	22
+Figura 13 Comentario Dart	23
+Figura 14 Condicionales uso correcto	24
+Figura 15 Ciclos uso correcto	25
+Figura 16 Ejemplo List.generate	25
+Figura 17 ListView.builder	26
+Figura 18 Colecciones y funciones de alto orden uso correcto	26
+Figura 19 Ejemplo early return	27
+Figura 20 Ejemplo de función	28
+Figura 21 Ejemplo de clase	29
+Figura 22 try-catch	31
+Figura 23 pubspec	33
+Figura 24 l10n.yaml	34
+Figura 25 Archivo .arb_en	35
+Figura 26 Configuracion de MaterialApp	36
+Figura 27 Uso en Widgets	36
+Figura 28 Detectar faltantes	37
+Figura 29 Ejemplo(http + retry simple)	38
+Figura 30 Menu principal	40
+Figura 31 Menu lateral	41
+Figura 32 Ejemplo de tabla	43
+Figura 33 Ejemplo de formulario	45
+Figura 34 Íconos Font Awesome	46
+Figura 35 AppIcon	56
+Figura 36 Mapeo de íconos	56
+Figura 37 Widget Institucional	57
+Figura 38 IconTheme	58
+Figura 39 Basic Alert	60
+Figura 40 Alerta informativa	61
+Figura 41 Alerta de exito	62
+Figura 42 Alerta de peligro	62
+Figura 43 Alerta de advertencia	63
+Figura 44 Alerta de pregunta	64
+Figura 45 Notificación informativa	65
+Figura 46 Notificación de error	65
+Figura 47 Notificación de advertencia	66
+Figura 48 Notificación de sistema	66
+Figura 49 Ejemplos de botones	70
+
+
+
+
+
+
+
+Índice de Tablas
+Tabla 1 Íconos de Usuarios y Roles	52
+Tabla 2 Íconos de acciones	53
+Tabla 3 Íconos de Estados, Alertas y Notificaciones	55
+Tabla 4 Íconos de archivos y directorios	56
+Tabla 5 Iconos de Procesos, Configuración y Carga	57
+Tabla 6 Iconos de Navegación e Interfaz	58
+Tabla 7 Botones con Iconos	78
+Tabla 8 Tamaño botones y acciones principales	80
+Tabla 9 Colores de los botones	80
+Tabla 10 Campos de texto e inputs	83
+Tabla 11 Selectores, toggles y controles binarios	84
+Tabla 12 Tarjetas, contenedores y áreas informativas	84
+Tabla 13 Avatares e Imágenes	85
+Tabla 14 Acciones, variantes y colores en componentes	86
+Tabla 15 Tabla de colores institucionales	88
+
+
+
+1. Introducción del manual de programación
+El presente Manual de Programación establece los lineamientos, convenciones y estándares técnicos que deberán seguirse para el desarrollo de aplicaciones utilizando Flutter como framework multiplataforma, empleando Dart como lenguaje de programación, y haciendo uso de una plantilla de interfaz, la cual define los estándares de interfaz.
+Su propósito es garantizar la uniformidad, calidad, mantenibilidad y escalabilidad del código fuente, alineando las prácticas de programación con los manuales complementarios de Calidad, Desarrollo y Base de Datos de la organización.
+Este documento deberá considerarse de cumplimiento obligatorio para todos los integrantes del equipo de desarrollo, y servirá como referencia normativa para la creación, modificación y mantenimiento de los distintos componentes de software desarrollados en Flutter, para dispositivos móviles.
+1.1. Requisitos previos de software
+Con el fin de garantizar la compatibilidad, estabilidad y mantenibilidad de los proyectos desarrollados bajo el presente manual, se establece el siguiente estándar obligatorio de versiones de software.
+Las versiones aquí definidas son de carácter vinculante y deberán instalarse de forma uniforme en todos los entornos de desarrollo, pruebas y producción. Queda estrictamente prohibida la utilización de versiones distintas.
+1.1.1. Framework principal
+? Flutter SDK: 3.24.x (canal estable)
+o Versión oficial y estable para todos los proyectos institucionales.
+o Incluye todos los componentes necesarios para el desarrollo frontend y backend de interfaz (renderizado, compilación, testing y gestión de dependencias).
+o La versión exacta utilizada en cada proyecto deberá quedar fijada mediante el archivo .fvm/fvm_config.json, garantizando la homogeneidad entre entornos.
+o Se deberá utilizar exclusivamente el canal stable. Queda prohibido el uso de versiones beta, dev o master.
+o Permite garantizar entornos de desarrollo consistentes entre equipos.
+1.1.2. Lenguaje base y gestor de dependencias
+? Dart: 3.x (null safety obligatorio)
+o Lenguaje oficial de programación de Flutter.
+o Versión mínima requerida para compatibilidad con el SDK 3.24.x.
+o Se permite el uso de parches dentro de la rama 3.x para asegurar actualizaciones de seguridad.
+? Pub: gestor de dependencias oficial
+o Incluido en el SDK de Flutter, utilizado para instalar, actualizar y administrar librerías del proyecto a través del archivo pubspec.yaml.
+o Las dependencias deben bloquearse mediante el archivo pubspec.lock.
+o Solo se permiten librerías provenientes de fuentes verificadas (pub.dev).
+o Queda prohibido el uso de gestores alternos o la modificación manual de dependencias.
+
+Lineamientos:
+? Estas versiones son de instalación obligatoria y constituyen el estándar único de referencia.
+? Se prohíbe expresamente el uso de versiones en estado alpha, beta o release candidate (RC) en ambientes oficiales.
+1.1.4. Entorno de desarrollo
+El entorno de desarrollo oficial para todos los proyectos será Visual Studio Code (VS Code), en su versión 1.90 o superior o Android Studio en su versión 2025.1.1 o superior.
+Esta herramienta deberá utilizarse como entorno principal para la edición, depuración y control de versiones del código fuente.
+
+
+
+2. Estructura del Proyecto en Flutter
+La estructura de un proyecto en Flutter es estandarizada y debe respetarse en todos los desarrollos realizados por el Centro de Desarrollo Tecnológico Aplicado de México (CETAM).
+Su correcta organización permite asegurar mantenibilidad, escalabilidad y trazabilidad, así como la coherencia con los manuales de Calidad, Desarrollo y Base de Datos.
+2.1. Jerarquía de carpetas y archivos principales
+Flutter genera de forma automática una estructura de carpetas estándar al crear un nuevo proyecto. Este manual no pretende duplicar la documentación oficial del framework, sino definir el uso permitido y obligatorio de dicha estructura dentro de los proyectos CETAM, la estructura generada por Flutter (Ver Figura 1).
+
+Figura 1 Estructura de carpetas y archivos en Flutter
+
+
+2.2. Organización y almacenamiento de archivos
+Lineamientos generales
+? Todo el código fuente deberá almacenarse dentro del directorio raíz /lib, el cual contendrá las siguientes carpetas principales (Figura 2):
+
+Figura 2 Carpetas principales
+? main.dart: actúa como punto de entrada general de la aplicación, encargándose de la inicialización del entorno y la ejecución del sistema.
+2.3. Estructura interna de /core
+El directorio /core centraliza todos los elementos reutilizables y de configuración global del sistema. Su estructura estándar es la siguiente (Figura 3):
+
+Figura 3 Subestructura directorio core
+Dentro de él deberán almacenarse los siguientes elementos:
+? config/: Archivos de configuración general, inicialización de rutas, parámetros de entorno y ajustes globales.
+? connection/: Clases encargadas de gestionar conexiones a servicios externos, APIs o bases de datos.
+? constants/: Definición de valores fijos como colores, fuentes, textos, tamaños y estilos corporativos.
+? errors/: Estructuras para el manejo centralizado de errores, validaciones y excepciones del sistema.
+? theme/: Definición de temas visuales, modo claro/oscuro, esquemas de color y tipografía.
+? usecases/: Casos de uso de carácter general que puedan ser utilizados por distintos módulos.
+? widgets/: Componentes visuales reutilizables a nivel global, tales como botones, tarjetas, contenedores o indicadores.
+2.3. Estructura interna de /features
+Cada módulo funcional del sistema debe estar contenido dentro de la carpeta /features. Cada módulo debe representar un bloque independiente de funcionalidad y seguir la siguiente estructura base (Ver Figura 4):
+
+Figura 4 Subestructura directorio features
+
+Cada módulo deberá mantener la siguiente estructura:
+? business/: Contendrá la lógica de negocio del módulo, incluyendo controladores, validadores y procesos internos.
+? data/: Incluirá los modelos de datos, repositorios, servicios y adaptadores que gestionen la información del módulo.
+? presentation/: Agrupará los elementos visuales del módulo, organizados conforme a su tipo y propósito.
+2.3. Lineamientos para module_name
+? El nombre se escribirá en minúsculas y utilizando guiones bajos (nomenclatura snake_case) para separar palabras.
+? El nombre del módulo debe ser breve, descriptivo y representativo de la funcionalidad principal que agrupa.
+? Los nombres de módulos deben mantenerse en inglés y debe reflejar una acción, entidad o proceso funcional del sistema.
+? Cada módulo debe poseer un nombre único dentro de /features
+Ejemplos:
+? auth
+? user_management
+? product_catalog
+? order_tracking
+3.5. Archivos barril (Barrel files)
+Cada módulo del sistema deberá incluir un archivo de exportación modular (Barrel files) cuyo nombre combine el identificador del módulo con el sufijo _exports.dart.
+ 
+? Todo módulo dentro de /features y cada submódulo dentro de /core deberá contar con su propio archivo de exportación modular.
+? Ejemplos:
+? auth_exports.dart
+? user_exports.dart
+? core_widgets_exports.dart
+? Los archivos de exportación solo deberán contener instrucciones export; no se permitirá incluir clases, funciones o variables.
+? Cada archivo deberá exportar exclusivamente los elementos que pertenezcan al mismo módulo.
+? No se permitirá la creación de un archivo de exportación global en el nivel /lib/.
+3.5.1. Estrucutra presentation/
+Dentro de presentation/ se establecen tres divisiones obligatorias (ver Figura 5 ).
+
+Figura 5 Subestructura presentation
+? screens/: Vistas principales o pantallas completas que representan una funcionalidad del módulo.
+? widgets/: Componentes visuales reutilizables dentro del mismo módulo. 
+? dialogs/: Ventanas emergentes, confirmaciones o mensajes de alerta pertenecientes al módulo.
+
+3. Estándares de Nomenclatura y Estilo de Código
+Este capítulo establece las reglas de nomenclatura y estilo de código para proyectos desarrollados bajo el Centro de Desarrollo Tecnológico Aplicado de México (CETAM). Incluye lineamientos para archivos, clases, variables, rutas, JSON y convenciones gráficas, garantizando uniformidad y trazabilidad en todos los sistemas.
+3.1. Convenciones generales de codificación
+? Idioma: Todo el código fuente y comentarios deberán redactarse en inglés técnico.
+? Sangría: Uso de 2 espacios por nivel de sangría (no tabuladores) como sugiere la guía oficial de estilo de Dart.
+? Fuente: Fuente tipográfica predeterminada del sistema.
+? Longitud de las líneas de código:
+o Todo el código fuente deberá limitarse a un máximo de 120 caracteres por línea. Este límite se establece con el propósito de favorecer la legibilidad, mantener la consistencia en las revisiones de código y evitar desplazamientos horizontales en los editores de texto y herramientas de control de versiones.
+o Justificación:
+? Permite una lectura clara en pantallas medianas y terminales configuradas con anchos estándar.
+? Aumenta la trazabilidad en procesos de revisión de código al reducir la dispersión visual.
+? Garantiza uniformidad con estándares internacionales de estilo (Effective Dart y Flutter Lints recomiendan 80–120 caracteres como máximo).
+o Excepciones permitidas:
+? Cadenas literales extensas (strings): como consultas SQL, mensajes de error o fragmentos HTML o JSON incrustado.
+? Rutas, URLs o imports: cuando la división afecte el correcto funcionamiento o interpretación del código.
+? Comentarios y docblocks: se deberá procurar mantenerlos en 100 caracteres; sin embargo, ejemplos de código, comandos de consola o salidas de programas podrán superar el límite.
+? Código autogenerado: archivos producidos automáticamente por frameworks quedan exceptuados.
+? Procedimiento ante excepciones:
+? Cuando una línea exceda el límite, deberá justificarse mediante un comentario en la misma línea o al inicio del bloque, queda exento el código autogenerado: (Ver Figura 7)
+
+Figura 6 Muestra de comentario de longitud excedida
+Normas de referencia: Se adoptan las siguientes Effective Dart: Style, Flutter Lints Package Very Good Analysis Ruleset (VGV) Google Dart Style Guide
+3.1.1. Uso de llaves de inicio de código 
+De acuerdo con el estándar oficial de estilo de Dart (Effective Dart: Style), se definen reglas estrictas para la posición y uso de las llaves en el código. Estas reglas garantizan consistencia visual, legibilidad y compatibilidad con los analizadores automáticos (dart analyze) y herramientas de formateo (dart format).
+? Llave de apertura
+o Para Clases y Métodos: La llave de apertura ({) debe colocarse en la línea siguiente después de la declaración del nombre de la clase o del método.
+
+Figura 7 Llave de inicio clases y metodos
+o Para Estructuras de Control (if, else, foreach, etc.): La llave de apertura ({) debe colocarse en la misma línea que la declaración de la estructura de control (Ver Figura 8).
+
+Figura 8 Llave de inicio estructuras de control
+? Llave de cierre 
+o La llave de cierre (}) siempre debe ir en su propia línea. Debe tener el mismo nivel de sangría que la línea que inició el bloque (la línea del class, function, if, foreach, etc.) (Ver Figura 9). 
+
+Figura 9 Llave de cierre
+3.2. Identificación de proyectos (prefijos)
+Para asegurar trazabilidad entre múltiples proyectos, cada sistema desarrollado debe contar con un código clave estandarizado:
+? Código corto del proyecto (<PROJ>):
+o Formado por 2 a 4 letras mayúsculas.
+o Ejemplo:
+? CS = Centro de Servicios
+? EMM = Expo México Mujer
+? ABT = Sistema Abasto Fácil
+? Slug del proyecto (<proj-slug>):
+o Versión en kebab-case del nombre corto.
+o Ejemplo:
+? cs
+? expo-mm
+? abasto-facil
+Regla: Estas claves se usarán en: Application ID (Android), Paquete Dart (pubspec.yaml), Configuraciones de entorno (.env) (Ver Figura 10)
+
+Figura 10 Claves uso correcto
+
+
+3.3. Nombres en Dart
+? Clases y modelos: Nomenclatura PascalCase.
+o Ejemplo: User, OrderDetail, InvoiceItem.
+? Controladores: Nomenclatura PascalCase + sufijo Controller.
+o Ejemplo: UserController, LoginController, DashboardController.
+? Servicios y repositorios: Nomenclatura PascalCase + sufijo descriptivo.
+o Ejemplo: AuthService, UserRepository, ReportHelper.
+? Métodos y funciones: Nomenclatura camelCase.
+o Ejemplo: getUserList(), calculateTotal(), fetchProducts().
+? Variables: Nomenclatura camelCase.
+o Ejemplo: userName, orderCount, totalPrice.
+? Constantes: Nomenclatura UPPER_SNAKE_CASE.
+o Ejemplo: DEFAULT_PAGE_SIZE, MAX_RETRY_COUNT.
+? Colecciones: Se escriben en plural, usando camelCase.
+o Ejemplo: users, pendingOrders, availableProducts.
+? Booleanos: Deben comenzar con los prefijos is, has, can o should.
+o Ejemplo: isActive, hasErrors, canProceed, shouldRetry.
+3.4. Nombres en Vistas
+? Archivos y carpetas: Los archivos de vistas y widgets deben nombrarse usando nomenclatura snake_case, sin espacios ni mayúsculas y guardarse dentro de su carpeta correspondiente (Ver sección 3.5.).
+o Ej.: login_page.dart
+o Clases (Widgets):Clase: Nomenclatura PascalCase.
+?  Ej.: UserCard.
+o Variables y propiedades: Nomenclatura camelCase.
+? Ej.: {{ $userName }}.
+o Props en componentes: Nomenclatura camelCase en clase, Nomenclatura kebab-case en uso.
+? Ej.: <x-user-card :user-id="$user->id" /> ? $userId.
+4. Estándares de Documentación
+Este capítulo define las reglas que deberán aplicarse en todos los proyectos del Centro de Desarrollo Tecnológico Aplicado de México (CETAM) para la documentación del código, la gestión de versiones y la planificación del mantenimiento evolutivo.
+4.1. Estructura y contenido de la cabecera de prólogo en archivos
+Todo archivo creado manualmente (controladores, modelos, servicios, componentes, helpers) deberá iniciar con una cabecera de prólogo en forma de comentario, debe colocarse inmediatamente antes de cualquier declaración, siguiendo el formato CETAM:
+Formato estándar de cabecera (Ver Figura 11):
+
+Figura 11 Cabecera prologo formato
+
+Ejemplo aplicado en un controlador (ver Figura 12):
+
+Figura 12 Cabecera de prologo lleno
+4.2. Estilo de comentarios en Flutter
+Deberán alinearse con la línea de código a la que hace referencia. La posición debe ser arriba de dicha línea y limitarse a un máximo de 100 caracteres por línea
+? Comentarios de línea única: para aclaraciones breves
+? Comentarios de bloque: para explicar secciones de código extensas con /* ... */
+? Comentarios de documentación (/// – Doc comments): Son obligatorios en clases, métodos públicos y widgets. Se utilizan para generar documentación automática mediante dart doc o IDEs.
+
+Ejemplo en Dart (Ver Figura 13):
+
+Figura 13 Comentario Dart
+4.3. Convenciones de versionado (semántico)
+Todos los proyectos deberán seguir el esquema de Versionado Semántico (SemVer):
+? Formato: MAJOR.MINOR.PATCH
+o MAJOR: Cambios incompatibles con versiones anteriores.
+o MINOR: Nuevas funcionalidades compatibles.
+o PATCH: Correcciones de errores o mejoras menores.
+? Ejemplos:
+o 1.0.0    primera versión estable.
+o 1.1.0    se agrega un módulo nuevo sin romper compatibilidad.
+o 1.1.5    corrección de errores en un módulo existente.
+o 2.0.0    cambio mayor (ej. migración de Flutter 3.19 a Flutter 3.22).
+
+
+5. Estructuras de Control y Prácticas de Programación
+Este capítulo establece los lineamientos para el uso de estructuras de control en los proyectos desarrollados con Flutter dentro del Centro de Desarrollo Tecnológico Aplicado de México (CETAM).
+El objetivo es garantizar que el código se mantenga claro, legible y eficiente, evitando abusos de anidamientos y promoviendo el uso de las herramientas modernas que ofrece el framework.
+5.1. Condicionales (if, else, switch)
+? Todo bloque condicional deberá escribirse con llaves {} obligatorias, incluso si contiene una sola instrucción, esto para prevenir bugs cuando se agregue una segunda línea.
+? Las condiciones deben ser claras y cortas; evitar expresiones booleanas demasiado complejas.
+? Cuando existan múltiples alternativas, se priorizará el uso de switch, en vez de usar if/else if, usar switch para mejor distribución.
+? El operador ternario ?: solo podrá utilizarse en asignaciones simples y nunca para lógica compleja.
+Ejemplo correcto (Ver Figura 14):
+
+Figura 14 Condicionales uso correcto
+
+
+5.2. Ciclos (for, foreach, while, do-while)
+? El ciclo foreach es el recomendado para recorrer colecciones en Dart.
+? El ciclo for debe reservarse solo para índices numéricos explícitos.
+? while y do-while únicamente en casos excepcionales.
+? Todo ciclo debe incluir condiciones de salida claras para evitar iteraciones infinitas.
+? Todo bloque deberá escribirse con llaves {} obligatorias,
+Ejemplo correcto (Ver Figura 15):
+
+Figura 15 Ciclos uso correcto
+5.3. Aplicación en Flutter UI
+5.3.1. List.generate
+El método List.generate sigue las estructuras que se ejemplifican a continuación:. 
+Ejemplo de sintaxis con muchos datos conocidos (Ver Figura 16):
+
+Figura 16 Ejemplo List.generate
+
+
+5.3.2 ListView.builder
+El constructor ListView.builder siguen la estructura que se ejemplifican a continuación (Ver Figura 17):
+
+Figura 17 ListView.builder
+5.3. Uso de colecciones y funciones de alto orden en lugar de bucles manuales
+? En Flutter, las colecciones (listas, conjuntos o mapas) deben manipularse preferentemente mediante funciones de alto orden como map(), where(), reduce(), forEach() o any().
+? Estas funciones ofrecen una sintaxis más limpia, eficiente y expresiva que los bucles manuales, reduciendo el riesgo de errores y mejorando la legibilidad.
+Ejemplo recomendado (Ver Figura 18):
+
+Figura 18 Colecciones y funciones de alto orden uso correcto
+5.4. Reglas de estilo para anidamientos y claridad del código
+? No se permiten anidamientos de más de tres niveles.
+? Aplicar early return para simplificar funciones.
+? Usar guard clauses en lugar de condicionales anidados.
+? Regla práctica: si necesitas un 4.º if/for/try anidado, detente y refactoriza (extrae funciones, usa guard clauses, patrones o switch).
+Ejemplo con early return (recomendado) (Ver Figura 19):
+
+Figura 19 Ejemplo early return
+5.5. Funciones y Clases
+Reglas para funciones
+? Todas las clases deberán nombrarse conforme al tipo de componente que representan, siguiendo la sintaxis establecida en esta sección.
+El nombre de cada clase debe escribirse en nomenclatura PascalCase y finalizar con el sufijo correspondiente según su categoría. Ejemplos: 
+o Service: AuthService
+o Model: UserModel
+o Entity: UserEntity
+o Screen: HomeScreen
+o Widget: UserCardWidget
+o Controller: UserController
+o Repository: UserRepository
+o Dialog: ConfirmDialog
+o UseCase: RegisterUseCase
+o Helpers/Utils: DateHelper/StringUtils
+o Exception/Error: ServerException/ValidationError
+o Validator: InputValidator
+o Theme/Style: AppTheme
+? State/Provider/Bloc/Cubit: AuthState/ThemeCubit/UserBloc/SettingsProvider
+? Responsabilidad única: cada función debe realizar una sola tarea.
+? Valores de retorno: preferir retornos explícitos (no null silencioso).
+? Tipado: Dart soporta tipado estático, por lo que todas las funciones deben especificar tipos de parámetros y valores de retorno.
+Ejemplo (Ver Figura 20):
+
+Figura 20 Ejemplo de función
+Reglas para clases
+? Principio SRP (Single Responsibility): cada clase debe tener una sola responsabilidad clara.
+? Visibilidad: los atributos deben ser private o protected, evitando public salvo justificación.
+? Documentación: Toda clase y método público debe incluir comentarios de documentación (///).
+? Constructores: usarlos solo para inyección de dependencias.
+
+
+
+
+Ejemplo (Servicio) (Ver Figura 21):
+
+Figura 21 Ejemplo de clase
+Nota: Estas prácticas son de cumplimiento obligatorio en todos los proyectos desarrollados. El incumplimiento será observado en revisiones de código y auditorías de calidad.
+6. Lógica de dominio, datos y servicios en el cliente Flutter
+Este capítulo define los lineamientos que deben observarse en la programación del backend con Flutter dentro de los proyectos desarrollados en el Centro de Desarrollo Tecnológico Aplicado de México (CETAM).
+Los estándares aquí descritos garantizan coherencia con la arquitectura MVVM, uso adecuado de controladores, modelos, servicios y repositorios, así como el cumplimiento de buenas prácticas en APIs, validación y manejo de errores.
+
+
+
+6.1. Arquitectura MVVM en Flutter
+El patrón MVVM (Model–View–ViewModel) organiza la aplicación en tres capas:
+? Model (Modelo):
+o Contiene la lógica de negocio, las entidades de datos y las interacciones con repositorios o servicios externos (APIs, bases locales, etc.).
+? View (Vista):
+o Representa la interfaz gráfica del usuario, conformada por widgets (StatelessWidget, StatefulWidget) que muestran datos reactivos.
+o No debe contener lógica de negocio ni de estado.
+? ViewModel:
+o Actúa como intermediario entre el Modelo y la Vista.
+o Gestiona el estado, recibe eventos de la UI y comunica cambios a la vista mediante notificadores.
+La gestión de estado en las aplicaciones Flutter podrá implementarse mediante los mecanismos nativos del framework (setState, InheritedWidget, Provider) o mediante gestores de estado externos oficiales disponibles en pub.dev.
+Ejemplos de gestores de estado externos:
+? BLoC / Cubit (flutter_bloc)
+? Riverpod (flutter_riverpod)
+? GetX (get)
+6.2. Modelos y Entidades de Datos
+Los modelos representan estructuras de datos y constituyen el vínculo entre las capas de datos y presentación.
+? Deben ser inmutables, claros y fuertemente tipados.
+? Reglas
+o Nombres en PascalCase y singular: User.dart, Invoice.dart.
+o Definir métodos fromJson() y toJson() cuando haya intercambio con APIs o almacenamiento local.
+.
+6.3. Manejo de excepciones
+El manejo de errores en Flutter debe realizarse mediante bloques try/catch y controladores centralizados, evitando interrumpir la experiencia del usuario.
+El sistema debe capturar, registrar y notificar los errores de forma segura.
+o Envolver toda llamada a API o base de datos en un bloque try/catch.
+o Usar Logger o print() solo en entornos de desarrollo.
+o Notificar errores con SnackBars o AlertDialogs.
+o Configurar manejadores globales:
+o FlutterError.onError para errores del framework.
+o PlatformDispatcher.instance.onError para excepciones no controladas.
+
+Figura 22 try-catch
+
+6.4. Internacionalización (i18n)
+Con el fin de garantizar la accesibilidad lingüística y la adaptabilidad de las aplicaciones a distintos contextos de uso, todos los proyectos desarrollados en Flutter bajo el marco institucional CETAM deberán implementar un sistema de internacionalización (i18n) utilizando las herramientas oficiales del framework:
+flutter_localizations, intl y los archivos .arb (Application Resource Bundle).
+Queda prohibido el uso de paquetes externos no autorizados para este propósito.
+6.4.1. Alcance y política
+Todos los proyectos Flutter deberán soportar internacionalización mediante las herramientas oficiales del framework:
+? flutter_localizations
+? intl
+? Generación automática de clases con gen_l10n usando archivo de configuración l10n.yaml.
+Queda prohibido utilizar paquetes de terceros para i18n sin autorización del Área de Desarrollo. La configuración deberá realizarse sin synthetic-package (bandera deprecada), generando las clases en lib/l10n/.
+
+
+
+
+
+
+
+
+6.4.2. Dependencias y configuración base
+Antes de implementar la internacionalización, es necesario declarar las dependencias principales en el archivo pubspec.yaml.
+Estas librerías permiten que Flutter reconozca los archivos de localización y cargue los textos traducidos de acuerdo con el idioma configurado del dispositivo.
+? flutter_localizations habilita el soporte de idiomas nativo de Flutter (fechas, números, mensajes del sistema).
+? intl permite manejar formatos de texto, fechas y números de forma localizada.
+? El bloque uses-material-design: true garantiza la compatibilidad visual con los componentes Material Design 3.
+Nota: se recomienda mantener las versiones actualizadas de los paquetes para asegurar compatibilidad con las últimas herramientas de internacionalización del SDK.
+pubspec.yaml (extracto):
+
+Figura 23 pubspec
+
+
+
+6.4.3. Configuración de l10n.yaml (oficial, sin synthetic-package)
+El archivo l10n.yaml define la forma en que Flutter generará los archivos de localización a partir de los recursos .arb (Application Resource Bundle).
+Debe colocarse en la raíz del proyecto, y su configuración determina el directorio donde se almacenan los textos traducibles, el nombre de las clases generadas y los parámetros de compatibilidad con entornos web y móviles.
+? arb-dir: indica la carpeta donde estarán los archivos .arb con las cadenas traducidas.
+? template-arb-file: define el archivo base (por ejemplo, inglés).
+? output-localization-file y output-class: nombran el archivo y clase generados automáticamente.
+? synthetic-package: false: desactiva la importación implícita, permitiendo un control explícito sobre las localizaciones.
+? nullable-getter: define si los textos no traducidos devuelven null o una cadena vacía.
+? untranslated-messages-file: guarda un registro de las claves pendientes de traducción.
+Recomendación: mantener esta configuración “oficial” sin synthetic package asegura una estructura limpia y fácilmente integrable en proyectos modulares o de gran escala.
+Colocar en la raíz del proyecto:
+
+Figura 24 l10n.yaml
+
+6.4.4. Convención de llaves (keys)
+Usar nomenclatura snake_case y agrupar por contexto funcional:
+? Pantallas: home_title, home_subtitle
+? Acciones: action_save, action_cancel
+? Errores: error_network, error_unauthorized
+? Formularios: form_email_label, form_email_hint
+? Placeholders: usar nombres semánticos en minúscula:
+o "greeting_user": "Hola, {userName}"
+Pluralización (Intl):
+? count como placeholder estándar.
+? Evitar concatenaciones; usar ICU plural rules.
+
+
+
+6.4.5. Ejemplo de archivos .arb
+Los ARB viven en lib/l10n, el código se genera en lib/flutter_gen.
+Para archivos .arb es importante especificar el lenguaje poniendo ya sea dos o tres siglas:
+Ejemplo: en = english, es = español
+
+Figura 25 Archivo .arb_en
+
+
+6.4.6. Inicialización en la app
+Configurar MaterialApp con los delegates y locales soportados del código generado:
+
+Figura 26 Configuracion de MaterialApp
+
+Figura 27 Uso en Widgets
+
+
+
+
+
+6.4.7. Validaciones y calidad
+? Cobertura de llaves: toda cadena visible en UI debe existir en .arb.
+? Sin concatenaciones: no construir frases con +; usar placeholders o plural rules.
+? Direccionalidad: si en el futuro se soporta RTL, habilitar Directionality acorde al locale.
+6.4.8. Automatización y CI (Continuous Integration)
+El generador corre automáticamente en flutter build/run.
+Para detectar faltantes en CI:
+? Ejecutar build/test.
+? Verificar si lib/l10n/_untranslated.txt existe y no está vacío.
+? Si tiene contenido ? fallar el pipeline (hay llaves sin traducir).
+
+Figura 28 Detectar faltantes
+6.5. Cliente http
+? Estándar por defecto: Dio.
+Requisitos mínimos:
+? Interceptors / Hooks (según cliente): logging en dev, anexar headers comunes (auth/traceId).
+? Timeouts: conexión/lectura/escritura definidos (ej. 10s/20s/20s).
+? Retry con backoff exponencial en fallos transitorios (5xx, timeouts).
+? Mapeo de errores a excepciones de dominio.
+
+Figura 29 Ejemplo(http + retry simple)
+6.6 Errores y logs
+? try/catch centralizado en capa de datos/servicios; mapear a excepciones de dominio (NetworkException, AuthException, ValidationException, UnknownException).
+? En la UI, no propagar excepciones crudas: mostrar SnackBar/Dialog con mensajes de negocio.
+
+
+7. Frontend Estándares 
+Este capítulo establece los lineamientos que deben seguirse en la programación del frontend de los proyectos desarrollados en el Centro de Desarrollo Tecnológico Aplicado de México (CETAM), empleando Material Design 3 (Material You).
+El cumplimiento de estos estándares garantiza uniformidad en la estructura de vistas, consistencia visual, mantenibilidad.
+7.1. Distribución de pantalla
+El diseño de las interfaces del CETAM deberá conservar una estructura visual homogénea, basada en la arquitectura de componentes definida por Material Design 3.
+7.1.1. Menu principal
+El diseño del menú principal deberá de organizarse de la siguiente manera:
+1. Cabecera (AppBar):
+o Contiene el título de la pantalla y botones de acción alineados a la derecha.
+o Debe mantenerse fija en la parte superior.
+2. Área de contenido (Body):
+o Espacio destinado a la interacción principal del usuario (formularios, listas, gráficos, etc.).
+
+
+
+
+
+
+3. Menú lateral (Drawer o NavigationRail):
+o Dentro de los botones del AppBar estrá el menú lateral, una vez presionado este contendrá los accesos a los módulos de la 
+
+Figura 30 Menu principal
+7.1.2. Menu lateral (Drawer o NavigationRail):
+1. Logo y Nombre/Usuario:
+o Contiene el logo de la empresa del lado izquierdo, seguido de el nombre de la empresa y el email/user o como se identifique el usuario (en caso de no contar con usuario dejar solamente el logo y nombre) seguido de una opción para modificar perfil (nuevamente en caso de que haya).
+o Debe mantenerse fija en la parte superior.
+
+2. Opciones:
+o Espacio destinado a los botones para la navegación de la app
+
+
+Figura 31 Menu lateral
+7.1.3. Tablas (DataTables y listas estructuradas)
+Las tablas se utilizan para presentar grandes volúmenes de datos de forma ordenada, legible y con soporte para paginación, selección o acciones asociadas.
+En Flutter, la presentación tabular se implementa mediante DataTable, PaginatedDataTable, ListView estructuradas o componentes equivalentes aprobados por el equipo de UI institucional.
+7.1.3.1 Reglas de diseño para tablas
+Todas las tablas deben contener:
+? Encabezado claro y consistente con la nomenclatura institucional.
+? Celdas alineadas según el tipo de dato:
+? Texto ? izquierda.
+? Números ? derecha.
+? Estados o acciones ? centrados.
+? Fila vacía con texto institucional cuando no existan datos:
+? “Sin registros disponibles”.
+? Estilo
+o Colores obligatorios:
+o Encabezado: gris oscuro institucional (#1F2937).
+o Texto del encabezado: blanco (#FFFFFF).
+o Alternancia de filas:
+o Fila par: gris claro (#F8F9FA).
+o Fila impar: blanco (#FFFFFF).
+o No modificar bordes, sombras o elevación fuera de la plantilla institucional.
+? Acciones dentro de la tabla
+o Las acciones deben usarse únicamente mediante íconos institucionales.
+o Máximo dos acciones visibles por fila (ejemplo: ver, editar).
+o Acciones destructivas deben colocarse en un menú contextual (“más opciones”) y NO como acción primaria visible.
+? Comportamiento
+o Ordenamiento cuando aplique.
+o Paginación para más de 30 registros.
+o Selección solo si el flujo lo requiere.
+? Accesibilidad
+o Encabezados deben anunciarse correctamente.
+o Las celdas de acción deben incluir etiqueta semántica (ejemplo: “Editar registro”).
+? Colores tipográficos para estados (solo texto):
+o En las celdas donde se muestre el estado de un registro (Activo, Inactivo, Pendiente, Aprobado, Rechazado, etc.), el color deberá aplicarse únicamente al texto del estado, sin modificar el fondo de la celda ni agregar elementos decorativos.
+o Los colores obligatorios son:
+? Activo: verde institucional (#10B981)
+? Inactivo / Suspendido: gris medio (#6B7280)
+? Pendiente: ámbar (#FBA918)
+? Aprobado: verde institucional (#10B981)
+? Rechazado / Error: rojo institucional (#E11D48)
+o Reglas:
+? No aplicar color de fondo, solo cambiar el color de la letra.
+? No usar badges, iconos adicionales ni resaltados.
+? El texto debe mantenerse en tipografía estándar y tamaño normal.
+? Los colores deben usarse únicamente para comunicar estado, no como decoración.
+
+Figura 32 Ejemplo de tabla
+7.1.4. Formularios
+Los formularios permiten la captura, edición o validación de información.
+En Flutter se implementan mediante TextField, Dropdown, Checkbox, Radio, etc., dentro de estructuras institucionales basadas en Material 3.
+7.1.4.1. Reglas de diseño para formularios
+Todos los formularios deben contener:
+? Título descriptivo (máximo 4 palabras).
+? Subtítulo opcional cuando se requiera contexto adicional.
+? Campos con etiqueta superior (label) y ayuda contextual opcional.
+? Acciones claras al finalizar (botones primarios y secundarios).
+? Campos
+? Las etiquetas deben seguir la guía de microcopy (sección 7.6).
+? No se permiten “placeholders explicativos”; la explicación va en la etiqueta.
+? Los campos obligatorios deben marcarse con * y mensaje institucional:
+? “Este campo es obligatorio.”
+? Validaciones
+? Los errores se muestran en color institucional rojo (#E11D48).
+o “Formato no válido.”
+o “Dato requerido.”
+o “Longitud excedida.”
+? Acciones
+o Acción principal: botón Primario (color: #1F2937).
+o Acción secundaria: botón Gris institucional (#6B7280).
+o Acciones destructivas deben ubicarse al final o en una sección separada.
+? Todos los formularios deben tener:
+o Espaciado vertical uniforme
+o Celdas alineadas
+o Botón primario alineado a la derecha para flujos cortos
+o Botones centrados para formularios largos o multisección
+
+Figura 33 Ejemplo de formulario
+? “Distribución de botones:
+o En todos los formularios y vistas de acción, los botones deberán seguir una distribución clara y jerárquica. El botón principal se ubicará siempre al lado derecho; los botones secundarios deberán colocarse a la izquierda del principal, manteniendo una alineación horizontal.
+Los botones de acciones destructivas (Eliminar, Cancelar irreversible) deben colocarse separados del grupo principal, preferentemente alineados a la izquierda o en una zona inferior para evitar presiones accidentales.”
+? Orden estándar de botones:
+o El orden obligatorio para todos los formularios es:
+o Botón principal (acción principal) ? derecha
+o Botón secundario ? a la izquierda del principal
+o Botón destructivo ? extremo izquierdo o línea separada
+o Botones neutros o informativos ? según relevancia, detrás de los anteriores
+Este orden es obligatorio para todas las pantallas, diálogos, formularios y tablas con acciones.
+
+7.1.4.2. Comportamiento general
+Estados del formulario
+? Cargando: mostrar indicador institucional (círculo Material).
+? Deshabilitado: color gris claro (#E5E7EB).
+? Éxito: notificación flotante inferior (SnackBar).
+? Error crítico: alerta modal (diálogo).
+Reglas de navegación
+? No cerrar el formulario automáticamente después de un error.
+? Después de un éxito importante, solicitar lectura mediante diálogo si el flujo lo requiere.
+Accesibilidad
+? Cada campo debe tener:
+? Etiqueta clara
+? Descripción (si aplica)
+? Indicadores de error leídos por lector de pantalla
+? Botones deben tener textos claros, sin abreviaturas.
+7.2. Fuente
+La tipografía es un componente fundamental de la identidad visual del CETAM.
+Su correcta aplicación contribuye a la claridad, consistencia y profesionalismo en la presentación de la información dentro de las aplicaciones Flutter.
+Por esto mismo se ocupará la fuente Roboto que es la fuente default de Material Design 3
+7.3. Iconos
+En todos los proyectos derivados se debe unificar el uso de iconos para lograr consistencia visual y funcional. La estandarización de iconos garantiza que los usuarios interpreten correctamente las acciones y estados en la interfaz, mejora la usabilidad y facilita el mantenimiento del código. Un conjunto coherente de iconografía refuerza la identidad visual y evita confusiones al cambiar entre aplicaciones relacionadas
+Por ello, se define una guía única de iconos basada en Font Awesome (estilo Classic Solid) que será aplicada uniformemente en botones, menús, indicadores de estado, etc. Todos los iconos utilizados deberán apegarse a este estándar, sin excepciones.
+Todos los iconos utilizados en la aplicación deberán tener un tamaño fijo de 24 px, alineado con las especificaciones de Material Design y el estándar institucional. Este tamaño aplica para iconos en botones, listas, formularios, acciones, tablas y navegación.”
+
+Figura 34 Íconos Font Awesome
+
+7.3.1. Reglas de Implementación
+Para garantizar la correcta aplicación de estos iconos en el código y facilitar su mantenimiento, se establecen las siguientes reglas técnicas:
+? Biblioteca base – Font Awesome Classic Solid (Flutter): Todos los íconos utilizados en la aplicación deben provenir exclusivamente del set Font Awesome estilo Solid, empleando su implementación oficial para Flutter.
+Esta biblioteca ofrece una amplia gama de íconos estandarizados y asegura coherencia visual en toda la interfaz al utilizar un estilo sólido uniforme.
+Queda prohibido utilizar íconos de estilos diferentes (regular, duotone, thin, otras bibliotecas externas) para evitar disparidad visual o inconsistencias entre pantallas.
+? Alias uniformes para íconos: Se define un sistema de alias o nombres simbólicos internos para referirse a cada ícono dentro del proyecto Flutter.
+En lugar de usar directamente la referencia al ícono (por ejemplo FontAwesomeIcons.solidUser), los desarrolladores deberán utilizar el alias predefinido asociado al ícono. 
+o Ejemplo:
+Para mostrar el ícono de usuario se utilizará el alias user, en lugar de la referencia directa interna del paquete.
+Esto permite abstraer el origen del ícono, facilitando futuros cambios: si se modifica el ícono asignado a un alias, la actualización se reflejará automáticamente en toda la aplicación Flutter.
+o Reglas del sistema de alias:
+? Ningún ícono carecerá de alias; todos los íconos permitidos están listados con un alias único.
+? Los alias se definen en inglés, utilizando camelCase, y deben ser cortos, claros y representativos del concepto del ícono (ejemplos: edit, userAdd, filePdf).
+? Queda prohibido utilizar referencias a íconos “en duro” dentro de widgets o vistas (por ejemplo, llamar directamente a un Icon con un FontAwesomeIcons específico), ya que esto rompe la trazabilidad y centralización del catálogo.
+? Widget especializado <AppIcon>: Para insertar íconos en cualquier pantalla o componente de Flutter, se provee un widget especializado institucional, equivalente al componente <x-icon> de Laravel.
+Ejemplo conceptual de uso: AppIcon(name: "edit")
+Este widget recibe el alias del ícono y se encarga de resolverlo internamente, generando el ícono correspondiente de Font Awesome Solid.
+El widget también puede aplicar atributos de accesibilidad comunes según la configuración global del proyecto.
+? Archivo de configuración de íconos: app_icons.dart: Todos los alias y su mapeo al ícono real de Font Awesome Solid deben registrarse centralizadamente en un archivo de configuración institucional, ubicado dentro de /core o la carpeta definida para estándares transversales.
+Este archivo contiene un listado asociativo donde:
+o La clave es el alias del ícono.
+o El valor es la referencia interna a Font Awesome Solid.
+Ejemplo conceptual (texto descriptivo, no código):
+El archivo define pares como:
+o user ? ícono sólido “user”
+o userCircle ? ícono sólido “circle-user”
+o edit ? ícono sólido “pen-to-square”
+o filePdf ? ícono sólido “file-pdf”
+(entre otros)
+7.3.2. Catálogo Extendido de Iconos Estándar
+En esta sección se documenta el catálogo completo de alias y sus clases Font Awesome asociadas, cubriendo todos los dominios y categorías de iconos posibles en los proyectos. Estos alias deben ser utilizados al desarrollar interfaces de usuario, garantizando que no se introduzcan iconos fuera del estándar establecido. El catálogo se organiza por temática o dominio para mayor claridad:
+? Iconos de Usuarios y Roles
+Iconos relacionados con usuarios, perfiles y grupos de personas.
+
+
+
+
+
+
+
+
+
+Tabla 1 Íconos de Usuarios y Roles
+AliasClase FA (Solid)Descripción / UsoIcono userfa-solid fa-userUsuario genérico (perfil individual, cuenta)userCirclefa-solid fa-circle-userUsuario con marco circular (perfil destacado)userAddfa-solid fa-user-plusAgregar nuevo usuario (ej.: botón “Nuevo usuario”)userRemovefa-solid fa-user-minusEliminar/Quitar usuario (ej.: quitar de un grupo)userGroupfa-solid fa-usersGrupo de usuarios o multiple personasuserTiefa-solid fa-user-tieUsuario de tipo administrativo/negocios (ej.: perfil de administrador)
+
+
+
+
+
+? Iconos de Acciones (CRUD y comunes)
+Iconos para acciones de Crear, Leer, Actualizar, Borrar y otras acciones genéricas en la UI.
+Tabla 2 Íconos de acciones
+AliasClase FA (Solid)Descripción / UsoIconoadd (ó create)fa-solid fa-plusAñadir/crear nuevo elemento (símbolo “+”)editfa-solid fa-pen-to-squareEditar o modificar (icono lápiz sobre papel)deletefa-solid fa-trashEliminar/Borrar (papelera de reciclaje)viewfa-solid fa-eyeVer/mostrar detalles (ojo abierto)savefa-solid fa-floppy-diskGuardar cambios (disquete clásico)cancelfa-solid fa-xmarkCancelar o cerrar (equis “X”)sendfa-solid fa-paper-planeEnviar (avión de papel, ej.: envío de formulario o mensaje)downloadfa-solid fa-downloadDescargar archivo o datouploadfa-solid fa-uploadSubir/Cargar archivo al sistemasearchfa-solid fa-magnifying-glassBuscar/filtrar (icono lupa)refreshfa-solid fa-arrows-rotateRecargar/Actualizar contenido (flechas circulares)
+
+
+
+
+
+
+
+
+
+
+
+
+? Iconos de Estados, Alertas y Notificaciones
+Iconografía para indicar estados del sistema, resultados de operaciones, alertas y notificaciones al usuario.
+Tabla 3 Íconos de Estados, Alertas y Notificaciones
+AliasClase FA (Solid)Descripción / UsoIconosuccessfa-solid fa-circle-checkEstado satisfactorio, correcto o activoerrorfa-solid fa-circle-xmarkError, fallo o estado inactivowarningfa-solid fa-triangle-exclamationAdvertencia o precaucióninfofa-solid fa-circle-infoInformación adicional (símbolo “i”)pendingfa-solid fa-clockEn espera o pendiente (reloj/tiempo)notificationfa-solid fa-bellNotificación/alerta nueva (campana)notificationOfffa-solid fa-bell-slashNotificaciones desactivadas o silenciadas (campana tachada)? Iconos de Archivos y Directorios
+Íconos para representar archivos genéricos, tipos de documentos y carpetas, así como operaciones de archivo.
+Tabla 4 Íconos de archivos y directorios
+AliasClase FA (Solid)Descripción / UsoIconofilefa-solid fa-fileArchivo genérico (documento)filePdffa-solid fa-file-pdfArchivo PDF (documento formato PDF)fileWordfa-solid fa-file-wordArchivo de Word (documento .doc/.docx)fileExcelfa-solid fa-file-excelArchivo de Excel (hoja de cálculo .xls/.xlsx)fileImagefa-solid fa-file-imageArchivo de imagen (jpg, png, etc.)folderfa-solid fa-folderCarpeta o directorio cerradofolderOpenfa-solid fa-folder-openCarpeta abierta (mostrando contenido)uploadfa-solid fa-uploadSubir/Cargar archivo (flecha hacia arriba)downloadfa-solid fa-downloadDescargar archivo (flecha hacia abajo)attachmentfa-solid fa-paperclipArchivo adjunto / clip (sujeción de documento)
+? Iconos de Procesos, Configuración y Carga
+Iconos utilizados para indicar procesos en ejecución, configuraciones/ajustes del sistema, o esperas de carga.
+Tabla 5 Iconos de Procesos, Configuración y Carga
+AliasClase FA (Solid)Descripción / UsoIconorefreshfa-solid fa-arrows-rotateRefrescar o actualizar (p. ej. recargar datos)loadingfa-solid fa-spinner ( + fa-spin)Cargando/procesando (animar con fa-spin)settingsfa-solid fa-cogConfiguración/ajustes (engranaje)processfa-solid fa-gearsProceso en ejecución o automático (engranajes múltiples)syncfa-solid fa-syncSincronizar (dos flechas en bucle; alias alternativo de refresh)
+? Iconos de Navegación e Interfaz
+Conjunto de iconos para acciones de navegación, dirección y controles de interfaz comunes.
+Tabla 6 Iconos de Navegación e Interfaz
+AliasClase FA (Solid)Descripción / UsoIconohomefa-solid fa-houseInicio/Home (regresar a página principal)dashboardfa-solid fa-gauge-highTablero/Panel principal (dashboard, indicador)menufa-solid fa-barsMenú (icono de “hamburguesa”, tres líneas)backfa-solid fa-arrow-leftVolver o retroceder (flecha hacia la izquierda)forwardfa-solid fa-arrow-rightAdelante/avanzar (flecha hacia la derecha)upfa-solid fa-arrow-upDesplazamiento hacia arriba (flecha ?)downfa-solid fa-arrow-downDesplazamiento hacia abajo (flecha ?)closefa-solid fa-xmarkCerrar diálogo/ventana (equis “X”)externalLinkfa-solid fa-arrow-up-right-from-squareEnlace externo (abrir nueva pestaña)
+? Iconos de Finanzas y Transacciones
+Iconos representativos de dinero, pagos, facturación y finanzas en general.
+AliasClase FA (Solid)Descripción / UsoIconomoneyfa-solid fa-dollar-signDinero/Moneda genérico (símbolo de dólar)coinsfa-solid fa-coinsMonedas/Pagos en efectivocardfa-solid fa-credit-cardTarjeta de crédito/pago electrónicoinvoicefa-solid fa-file-invoice-dollarFactura/recibo (documento con signo $)chartUpfa-solid fa-chart-lineTendencia al alza (gráfico lineal ascendente, p.ej. ingresos)chartDownfa-solid fa-chart-barReporte/estadística (gráfico de barras, comparación)
+? Iconos de Comunicación
+Iconos para elementos de comunicación, contacto y multimedia.
+AliasClase FA (Solid)Descripción / UsoIconoemailfa-solid fa-envelopeCorreo electrónico/mensaje (sobre cerrado)phonefa-solid fa-phoneTeléfono o llamada telefónicachatfa-solid fa-commentsChat o comentarios (burbujas de diálogo)supportfa-solid fa-life-ringSoporte/ayuda (salvavidas, indicar asistencia)helpfa-solid fa-circle-questionAyuda/Pregunta (signo de interrogación)
+? Iconos de Listas, Ordenamiento y Filtros
+Iconos relacionados con listados de datos, ordenamiento de columnas y filtrado de contenidos.
+AliasClase FA (Solid)Descripción / UsoIconolistfa-solid fa-list-ulLista de ítems genérica (lista desordenada)listOrderedfa-solid fa-list-olLista ordenada (numerada)filterfa-solid fa-filterFiltrar contenido (embudo)sortfa-solid fa-sortOrdenar/ordenamiento genérico (flechas up/down combinadas)sortUpfa-solid fa-sort-upOrden ascendente (flecha hacia arriba)sortDownfa-solid fa-sort-downOrden descendente (flecha hacia abajo)checkListfa-solid fa-list-checkLista de verificación/tareas (lista con checks)
+
+? Iconos de Acceso y Seguridad
+Iconografía referente a autenticación, autorización y estados de seguridad en la aplicación.
+AliasClase FA (Solid)Descripción / UsoIconologinfa-solid fa-right-to-bracketIniciar sesión/Entrar (flecha entrando a puerta)logoutfa-solid fa-right-from-bracketCerrar sesión/Salir (flecha saliendo de puerta)lockfa-solid fa-lockBloqueado/seguro (candado cerrado)unlockfa-solid fa-lock-openDesbloqueado (candado abierto)keyfa-solid fa-keyLlave/credenciales (indica clave o acceso especial)shieldfa-solid fa-shield-halvedSeguridad/protección (escudo)
+? Iconos de Reportes y Análisis
+Iconos usados para representar reportes, análisis de datos, estadísticas y operaciones de impresión/exportación.
+AliasClase FA (Solid)Descripción / UsoIconoreportfa-solid fa-chart-lineReporte o análisis (gráfico de línea ascendente)
+reportBarfa-solid fa-chart-barReporte comparativo (gráfico de barras)reportPiefa-solid fa-chart-pieReporte porcentual (gráfico de pastel)printfa-solid fa-printImprimir documento/reportedownloadReportfa-solid fa-file-arrow-downDescargar reporte (archivo con flecha hacia abajo)
+7.3.3. Widget institucional
+Dependencia: En pubspec.yaml agrega Font Awesome para Flutter (variante Solid):
+dependencies: font_awesome_flutter: ^10.7.0
+? Estructura de carpetas (sugerida)
+lib/core/icons/
+      app_icons.dart      // catálogo (alias -> IconData)
+      app_icon.dart       // widget institucional
+
+? Catálogo de alias (archivo lib/core/icons/app_icons.dart)
+Define alias obligatorios (enum).
+Mapea alias ? IconData de Font Awesome Solid.
+Aliases institucionales (inglés, camelCase, semántico
+
+Figura 35 AppIcon
+
+
+
+
+
+
+? Mapa centralizado: alias -> IconData (SIEMPRE Solid)
+
+Figura 36 Mapeo de íconos
+      Reglas:
+o Queda prohibido usar Icon(FontAwesomeIcons...) directo en vistas.
+o Todo ícono nuevo primero se agrega a kAppIconMap con alias único.
+? Widget institucional (archivo lib/core/icons/app_icon.dart)
+o Recibe solo alias.
+o Resuelve el IconData desde el catálogo.
+o Respeta tema (tamaño/color) y accesibilidad.
+
+
+Figura 37 Widget Institucional
+
+? Uso en pantallas/widgets
+Correcto: SIEMPRE vía el widget institucional: const AppIcon(name: AppIconName.edit);
+Respetando el tema para tamaño/color
+
+Figura 38 IconTheme
+
+Importante: Todos los alias anteriores están predefinidos en el catálogo. Si una funcionalidad nueva requiere un icono no listado aquí, debe solicitarse su inclusión en este catálogo en lugar de usar uno arbitrario. Esto asegura que el estándar se mantenga conforme la aplicación crece.
+7.3.4. Colores de íconos según superficie y contexto
+En la interfaz institucional basada en la plantilla Volt, el color de los íconos depende directamente del tipo de superficie o fondo sobre el que se encuentran. Su correcta aplicación mantiene el contraste, jerarquía visual y legibilidad en todos los módulos.
+? Sidebar y encabezados con fondo primario (#1F2937).
+o En las barras laterales y encabezados oscuros, los íconos deben seguir una jerarquía visual clara entre elementos activos e inactivos.
+o Los íconos inactivos se muestran en tono gris medio (#9CA3AF), que mantiene buena visibilidad sin competir con el elemento seleccionado.
+? Fondos secundarios (#FB503B).
+o Sobre superficies con el color secundario institucional (naranja rojizo), como botones, badges o banners, los íconos deben mostrarse en blanco (#FFFFFF) para asegurar el contraste suficiente y mantener coherencia con los estilos de botón .btn-secondary de Volt.
+? Fondos terciarios (#31316A).
+o En bloques destacados o secciones de color índigo oscuro (usados frecuentemente en encabezados secundarios o widgets), el color del ícono debe ser gris muy claro (#F2F4F6), similar al “gray-100” de la paleta institucional.
+? Fondos claros (blanco, gray-50 o gray-100).
+o En la mayoría de componentes (tarjetas, formularios, paneles y páginas) el fondo es claro. En estos casos, los íconos deben mostrarse en el color primario institucional (#1F2937), coherente con los textos principales de Volt.
+o Este tono oscuro asegura máxima legibilidad sobre superficies claras y se considera el color por defecto para los íconos en contenido general.
+o Solo deben usarse colores semánticos (verde, rojo, ámbar, azul) cuando el ícono comunique un estado específico; nunca como color decorativo.
+? Íconos de bajo énfasis o deshabilitados.
+o Para íconos secundarios, decorativos o en estado inactivo/deshabilitado sobre fondos claros, se emplea el tono gris-600 (#6B7280).
+o Este gris mantiene legibilidad sin competir con los íconos activos y se alinea con los “text-muted” y “icon-muted” del tema Volt.
+o No debe usarse este tono para acciones principales o elementos interactivos.
+? Íconos en botones o etiquetas de éxito (verde).
+o Dentro de botones .btn-success o etiquetas con fondo verde (#10B981), los íconos deben ser blancos (#FFFFFF) para asegurar el contraste adecuado.
+o Nunca se debe usar verde en el ícono sobre fondo verde, pues se perdería visualmente.
+? Íconos en botones o etiquetas de peligro (rojo).
+o En componentes con fondo rojo (#E11D48), como .btn-danger o mensajes de error, los íconos también deben ser blancos (#FFFFFF).
+o Evite usar rojo en el propio ícono, ya que eliminaría el contraste y anularía la legibilidad.
+? Íconos en botones o etiquetas de advertencia (ámbar).
+o En botones o etiquetas de advertencia con fondo ámbar (#FBA918) o amarillo suave (#F3C78E), el color del ícono debe ser gris muy oscuro (#111827), equivalente al “gray-900” de la paleta.
+o El blanco no es recomendable en estos casos, ya que puede perder visibilidad sobre los tonos claros del amarillo.
+o El contraste con gris oscuro comunica precaución sin comprometer la claridad visual.
+? Íconos en botones o etiquetas informativas (azul).
+o En elementos informativos o de proceso con fondo azul (#1E90FF), el ícono debe ser blanco (#FFFFFF), manteniendo la legibilidad y armonía con los estilos .btn-info del tema.
+o Evite usar tonos de azul en el propio ícono para no diluir el contraste 
+7.4. Tipos de notificaciones
+Alertas modales (Diálogos Material)
+Estas notificaciones se utilizan para mostrar mensajes que requieren la interacción directa del usuario, como confirmaciones, errores críticos o advertencias. Su función principal es detener temporalmente el flujo de trabajo hasta que el usuario confirme o cancele la acción. Los diálogos Material (modal dialog) se superponen a la interfaz y mantienen el foco de atención en la acción a validar.
+? Tipos de alerta disponibles y su uso normativo:
+o Basic alert:
+? Se utiliza para mensajes informativos simples que solo requieren cierre.
+? No debe emplearse para confirmaciones ni errores.
+? Botón estándar: “Aceptar”.
+
+Figura 39 Basic Alert
+? Info alert:
+o Representa mensajes informativos neutrales.
+o Se emplea para avisos o recordatorios sin impacto crítico.
+o Color institucional: azul (#1E90FF).
+o No se utiliza para estados de éxito o error.
+o Botón estándar: “Entendido”.
+          
+Figura 40 Alerta informativa
+? Success alert:
+o Indica operaciones finalizadas exitosamente.
+o Se muestra cuando el usuario debe leer y cerrar el mensaje (p. ej., confirmación de registro).
+o Color institucional: verde (#10B981).
+o No se usa para feedback trivial; en esos casos se recomiendan notificaciones flotantes.
+o Botón estándar: “Aceptar”.
+
+Figura 41 Alerta de exito
+? Danger alert:
+o Notifica errores graves o fallas que requieren acción o revisión del usuario.
+o Color institucional: rojo (#E11D48).
+o No se usa para validaciones de campo ni errores menores.
+o Botón estándar: “Reintentar” o “Cerrar”.
+
+Figura 42 Alerta de peligro
+
+
+
+? Warning alert:
+o Indica advertencias o riesgos moderados.
+o Se usa cuando se requiere atención antes de continuar una operación.
+o Color institucional: ámbar (#FBA918).
+o No se utiliza para éxitos ni errores.
+o Botón estándar: “Revisar”.
+
+Figura 43 Alerta de advertencia
+? Question alert (confirmación):
+o Se emplea para solicitar confirmación de una acción importante o destructiva (p. ej., eliminar un registro).
+o Debe mostrar dos botones: Confirmar y Cancelar.
+o Color de confirmación: rojo (#E11D48).
+o Color de cancelación: gris medio (#6B7280).
+o Es obligatoria su implementación en operaciones irreversibles.
+
+Figura 44 Alerta de pregunta
+Reglas de uso (diálogos):
+? El mensaje no debe exceder los 120 caracteres.
+? Solo una alerta modal activa a la vez.
+? Los textos deben cumplir con la guía de microcopy (sección 7.6).
+? Las acciones confirmadas mediante diálogo deben registrar el evento y ejecutar la acción correspondiente tras la confirmación.
+? Accesibilidad: los diálogos deben capturar el foco, describirse con título y contenido claros y permitir lectura por lectores de pantalla.
+Notificaciones flotantes (SnackBar / MaterialBanner)
+Se utilizan para mensajes breves y automáticos, sin interrumpir el flujo del usuario. Se activan al finalizar procesos o para informar resultados rápidos (p. ej., guardado, error, advertencia o información). Aparecen y se ocultan automáticamente; en Flutter se estandariza su uso con:
+? MaterialBanner (superior) para avisos en la parte superior (equivalente a “top”).
+? SnackBar (inferior) para avisos en la parte inferior (equivalente a “bottom”).
+Nota: Flutter no posiciona notificaciones por “esquina” de forma nativa. Para conservar la semántica original, se usa MaterialBanner (superior) con alineación del contenido a izquierda/derecha, y SnackBar (inferior) para los casos “bottom”. Se mantienen colores y duraciones normativas.
+
+Tipos de notificación y su uso normativo:
+? Top left info (MaterialBanner superior, alineado a la izquierda):
+o Notificación informativa.
+o Color institucional: azul (#1E90FF).
+o Uso: avisos neutrales o información no crítica.
+o Duración recomendada: 4–5 segundos.
+
+Figura 45 Notificación informativa 
+? Top right danger (MaterialBanner superior, contenido alineado a la derecha):
+o Notificación de error.
+o Color institucional: rojo (#E11D48).
+o Uso: errores de operación no bloqueantes o fallos de comunicación.
+o Duración recomendada: 5–6 segundos.
+
+Figura 46 Notificación de error
+
+? Bottom left warning (SnackBar inferior; el contenido puede alinearse al inicio):
+o Notificación de advertencia.
+o Color institucional: ámbar (#FBA918).
+o Uso: advertencias leves, datos incompletos o acciones pendientes.
+o Duración recomendada: 5 segundos.
+
+Figura 47 Notificación de advertencia
+
+? Primary bottom right (SnackBar inferior; contenido alineado al fin):
+o Notificación neutra o de sistema.
+o Color institucional: gris oscuro (#1F2937).
+o Uso: información general o confirmaciones no críticas (p. ej., “Sin cambios por guardar”).
+o Duración recomendada: 3–4 segundos.
+
+Figura 48 Notificación de sistema
+? Reglas de uso (flotantes):
+o No mostrar más de una notificación flotante al mismo tiempo.
+o No utilizar notificaciones flotantes para confirmaciones destructivas (usar diálogo en su lugar).
+o Mantener los textos por debajo de 10 palabras.
+o Evitar notificaciones repetitivas o de spam (por ejemplo, dentro de ciclos automáticos).
+o No incluir botones de acción dentro de la notificación flotante (la acción vive en la UI principal).
+o Los colores y posiciones definidas son obligatorios.
+7.4.1. Contenido textual y tono
+El contenido textual de las notificaciones debe apegarse a la Guía general de microcopy (sección 7.6), priorizando claridad, brevedad y tono institucional.
+Reglas específicas:
+? Utilizar frases cortas (máximo 10 palabras).
+? Evitar tecnicismos, signos de exclamación y redundancias.
+? Comenzar siempre con un verbo o resultado.
+Ejemplos:
+? “Datos guardados correctamente.”
+? “Error al procesar la solicitud.”
+? “Campos pendientes de completar.”
+7.4.2. Reglas de consistencia
+? No utilizar colores distintos a los definidos en la paleta institucional.
+? No combinar notificaciones de tipo modal (SweetAlert2) y flotante (Notyf) para el mismo evento.
+? No modificar los estilos base de la plantilla Volt (bordes, sombras o animaciones).
+? Las notificaciones deben ser accesibles, incluyendo atributos role="alert" y aria-live="assertive".
+? El comportamiento de cierre debe seguir la norma: automático en Notyf, manual en SweetAlert2.
+7.4.3. Cuándo usar cada tipo de notificación
+? Diálogos (modales):
+o Confirmaciones de eliminación, rechazo o acciones irreversibles.
+o Advertencias previas a operaciones riesgosas.
+o Errores críticos que requieren confirmación.
+o Mensajes de éxito importantes que deben ser leídos antes de continuar.
+? Notificaciones flotantes (SnackBar / MaterialBanner):
+o Confirmaciones rápidas de guardado o actualización.
+o Errores menores o no bloqueantes.
+o Advertencias leves o pendientes.
+o Información del sistema o procesos automáticos.
+
+7.5. Estándar de tamaños para componentes
+Todos los botones, campos de texto, selectores, áreas de texto, checkboxes, radios, switches y componentes interactivos desarrollados en Flutter deberán mantener proporciones coherentes y uniformes según los tamaños establecidos en esta sección.
+Los tamaños deberán elegirse entre las cuatro categorías oficiales, respetando las alturas, anchos mínimos y radios de borde sugeridos para cada tipo de componente.
+7.5.1.  Botones y acciones principales
+Lineamientos:
+? Los componentes ElevatedButton, OutlinedButton y TextButton deberán utilizar la propiedad minimumSize: Size(ancho, alto) para respetar las medidas oficiales definidas en la tabla (Ver Tabla 2 Tamaño botones y acciones principales).
+? El componente IconButton se controla mediante la propiedad iconSize el cual hará uso del tamaño indicado en el campo altura de la tabla (Tabla 2 Tamaño botones y acciones principales)
+? El componente FloatingActionButton deberá hacer uso de las variantes predefinidas proporcionadas por Flutter (.small, estándar y .large) para mantener coherencia visual y accesibilidad táctil.
+
+? Uso de iconos en botones:
+o El uso de iconos dentro de botones debe limitarse únicamente a acciones que sean universalmente reconocibles (por ejemplo: agregar, editar, guardar, eliminar, descargar).
+o No deberán emplearse iconos en botones cuyo significado pueda resultar ambiguo sin texto.
+o Reglas:
+? Siempre acompañar el icono con texto (ej.: ‘Guardar’, ‘Editar’).
+? No usar iconos solos como botón principal.
+? No utilizar más de un icono por botón.
+? Evitar iconos decorativos; el propósito debe ser funcional.
+Tabla 7 Botones con Iconos
+AcciónTexto obligatorioIconoUso permitidoCrear / Agregar“Nuevo” o “Agregar”Crear registros, añadir elementos.Editar“Editar”Modificar registros existentes.Guardar“Guardar”Confirmar formularios o cambios.Eliminar“Eliminar”Acciones destructivas, requiere confirmación.Ver / Consultar“Ver”Abrir detalles de un elemento.Descargar“Descargar”Exportar archivos o reportes.Subir archivo“Subir archivo”Cargar archivos al sistema.Buscar“Buscar”Acciones de filtro o búsqueda.Actualizar“Actualizar”Recargar datos o repetir procesos.Enviar“Enviar”Envío de formularios, mensajes, acciones.Cancelar“Cancelar”Cerrar, salir o cancelar acción no destructiva.Configuración“Configuración”Acceder a ajustes.Agregar Usuario“Agregar usuario”Crear un nuevo usuario dentro del sistema.
+
+Tabla 8 Tamaño botones y acciones principales
+DenominaciónAltura (px)Ancho mínimo (px)Radio (px)Pequeño361006Mediano441408Grande5218010Extragrande6422012
+Tabla 9 Colores de los botones
+Tipo de botónColor baseUso permitidoUso no permitidoObservacionesPrimario (.btn-primary)#1F2937 (gris oscuro)Acción principal por vista: Guardar, Aceptar, Enviar.No usar más de uno por pantalla; no usar para acciones destructivas.Resalta la acción principal; fondo oscuro con texto blanco.Secundario (.btn-secondary)#FB503B (naranja rojizo)Acciones secundarias: Cancelar (no destructivo), Opciones avanzadas.No usar como acción principal ni en alertas críticas.Complementa jerarquía visual del primario.Éxito (.btn-success)#10B981 (verde)Confirmar, Finalizar, Aprobar procesos.No usar para iniciar o cancelar.Asociado a finalización exitosa.Peligro (.btn-danger)#E11D48 (rojo)Eliminar, Rechazar, Cancelar irreversible.No usar en acciones positivas o informativas.Requiere confirmación adicional en acciones críticas.Advertencia (.btn-warning)#FBA918 (ámbar)Pausar, En espera, Atención requerida.No usar para éxito o error.Indica precaución moderada.Información (.btn-info)#1E90FF (azul)Ver detalles, Iniciar proceso, Más información.No usar para confirmar ni eliminar.Transmite neutralidad activa.Claro (.btn-light)#F9FAFB / blancoSobre fondos oscuros, botones neutros.No usar como acción principal.Aumenta contraste sobre fondos oscuros.Oscuro (.btn-dark)#111827Botón neutro sobre fondos claros.No usar como color semántico.Alternativa neutra al primario.
+
+Figura 49 Ejemplos de botones
+7.5.2.  Campos de texto e inputs
+Los siguientes componentes deberán cumplir con las dimensiones establecidas en la tabla (Tabla 3 Campos de texto e inputs).
+? TextField 
+? TextFormField
+? DropdownButton
+? DropdownMenu.
+Lineamientos
+? Los componentes deberán definir sus dimensiones mediante SizedBox o Container.
+? Todos los campos deberán mantener altura fija de 60 px.
+? Los bordes deberán aplicarse con OutlineInputBorder y radio uniforme de 8 px.
+Tabla 10 Campos de texto e inputs
+TamañoAncho mínimo (px)Pequeño100Mediano175Grande280Extragrande375
+Caso especial - Campo para texto extenso
+? Deberá utilizarse TextField o TextFormField cuando el campo requiera la captura de texto que supere 100 palabras.
+? Deberá configurarse con maxLines ? 3 o maxLines: null para permitir expansión vertical automática.
+? Deberá tener un ancho mínimo de 375 px y altura dinámica superior a 60 px.
+? Deberá conservar radio de 8 px.
+7.5.3. Selectores, toggles y controles binarios
+Los siguientes componentes deberán cumplir con las dimensiones establecidas en la tabla (Ver Tabla 4 Selectores, toggles y controles binarios).
+? Checkbox
+? Radio
+? Switch
+? ToggleButtons.
+Lineamiento
+? Todos los componentes deberán mantener un radio fijo de 4 px.
+Tabla 11 Selectores, toggles y controles binarios
+DenominaciónTamaño (px)Pequeño20Mediano28Grande36Extragrande44
+7.5.4. Tarjetas, contenedores y áreas informativas
+Los siguientes componentes deberán cumplir con las dimensiones mínimas establecidas en la tabla (Tabla 5 Tarjetas, contenedores y áreas informativas), considerando los anchos adaptativos descritos en los lineamientos.
+? Card
+? Container
+? ListTile
+? ExpansionTile
+Lineamientos
+? Los componentes deberán respetar las alturas mínimas establecidas en la tabla (Ver Tabla 5 Tarjetas, contenedores y áreas informativas).
+? El ancho deberá ser adaptativo conforme al tipo de componente:
+? Card, ListTile y ExpansionTile deberán usar ancho total (double.infinity).
+? Container deberá usar ancho proporcional según la categoría definida en la tabla.
+Tabla 12 Tarjetas, contenedores y áreas informativas
+TamañoAltura mínima (px)Ancho recomendado para cointenerRadio (px)Pequeño6040% del ancho de pantalla6Mediano8050% del ancho de pantalla8Grande10060% del ancho de pantalla10Extragrande14070% del ancho de pantalla o total12
+7.5.5.  Avatares
+Los siguientes componentes deberán cumplir con las dimensiones establecidas en la tabla (Ver Tabla 6 Avatares e Imágenes), considerando su propósito visual y el tipo de contenido:
+? CircleAvatar
+? Image
+Lineamientos
+? En el caso de imágenes informativas o tipo paisaje, el tamaño podrá superar los valores definidos y ocupar el ancho completo del contenedor (width: double.infinity), con una altura adaptable (mínimo 220 px).
+
+Tabla 13 Avatares e Imágenes
+TamañoDimensiones (px)Radio (px)Pequeño6412Mediano9616Grande12820Extragrande18024
+7.6. Mapeo de acciones, variantes y colores en componentes
+Los componentes visuales deberán emplear colores y símbolos coherentes con la acción que representan, evitando el uso de colores arbitrarios o saturaciones excesivas. Se utilizarán las paletas de Material Design 3 disponibles en Flutter o sus equivalentes personalizados definidos por el equipo de diseño (Ver Tabla 3 Acciones, variantes y colores en componentes) Para ver los colores exactos referirse a la Tabla 8 (Ver Tabla 8 Tabla de colores institucionales).
+Tabla 14 Acciones, variantes y colores en componentes
+AcciónTextoColorIcono DescripciónCrearCrearColor(0xFF4F46E5)addInicia un nuevo registro, elemento o proceso.GuardarGuardarColor(0xFF4F46E5)check_circleConfirma cambios en formularios o ediciones.EditarEditarColor(0xFFCED4DA)edit_squareModifica registros existentes o abre formularios de actualización.EliminarEliminarColor(0xFFE11D48)deleteAcción irreversible que requiere confirmación del usuario.CancelarCancelarColor(0xFFE11D48)cancelCancela una acción o regresa a la vista anterior.Actualizar / ReintentarActualizarColor(0xFFADB5BD)autorenewReintenta una acción o recarga datos dinámicos.DescargarDescargarColor(0xFF6C757D)downloadPermite obtener o exportar un archivo o documento.Ver / ConsultarVerColor(0xFF7C3AED)visibilityMuestra detalles de un registro o vista en modo lectura.BuscarBuscarColor(0xFFADB5BD)searchInicia la búsqueda o filtrado de información.ConfiguraciónConfiguraciónColor(0xFFADB5BD)settingsAccede a ajustes, configuraciones o paneles de control.ConfirmarConfirmarColor(0xFF2361CE)checkConfirma una operación o validación del sistema.NuevoNuevoColor(0XFF2361CE)Nuevo registro/ solicitudAsignadoAsignadoColor(0XFFFB503B)Asignado a un secretario o responsable En revisiónEn revisiónColor(0XFFF3C78E)Revisión pendienteAprobadoAprobadoColor(0XFF10B981)Validación OKRechazadoRechazadoColor(0XFFE11D48)No aprobadoCerradoCerradoColor(0XFF1F2937)Finalizado sin acción adicionalCanceladoCanceladoColor(0XFF6C757D)Detenido por el usuario o por el sistema7.7. Estándares de diseño de interfaz
+7.7.1. Paleta de colores institucional
+Como estándar para los proyectos desarrollados por el CETAM, se establece el uso de los siguientes colores para homogeneizar tanto la versión web como la versión móvil. (Ver  Tabla 8 Tabla de colores institucionales)  
+Tabla 15 Tabla de colores institucionales
+CategoríaVariableHexUso permitidoUso no permitidoObservacionesPrimario$primary: Gris oscuro tipo slateColor(0xFF1F2937)Fondos principales (barras, encabezados), texto de alto contraste, títulos, áreas dominantes.No usar para acciones o alertas; no usar como texto sobre fondos oscuros.Color base institucional, transmite sobriedad y profesionalismo.Secundario$secondary – Naranja rojizo vibrante#FB503BElementos interactivos destacados (botones secundarios, íconos activos, indicadores).No usar en grandes áreas o bloques de texto; evitar saturar fondos.Color de énfasis, úselo solo en acentos.Terciario$tertiary – Azul índigo oscuro#31316AFondos secundarios, áreas destacadas complementarias, detalles gráficos.No usar en texto extenso; no combinar con el primario en jerarquía simultánea.Soporte visual complementario, mantiene contraste con el secundario.Neutro claro$white / $gray-50 / $gray-100#FFFFFF, #F9FAFB, #F2F4F6Fondos generales, tarjetas, áreas limpias, separadores, filas alternadas.No usar para texto principal o íconos sobre fondos claros.Mantiene limpieza y legibilidad.Neutro medio$gray-200 a $gray-600#E5E7EB – #4B5563Bordes, iconografía neutra, texto secundario, etiquetas no prioritarias.No usar para estados o alertas.Uso estructural y tipográfico.Neutro oscuro$gray-800, $gray-900#1F2937, #111827Texto de alto contraste, íconos sobre fondos claros.No usar para comunicar estados.Refuerza jerarquía visual.Éxito (Success)$success – Verde#10B981Estados finalizados, confirmaciones, botones de aprobación, mensajes positivos.No usar en acciones iniciales o neutras.Asociado con confirmación y éxito visual.Peligro (Danger)$danger – Rojo#E11D48Errores, cancelaciones, acciones destructivas (eliminar, rechazar).No usar en mensajes positivos o informativos.Uso exclusivo para advertir o alertar.Advertencia (Warning)$warning – Ámbar / Amarillo#FBA918 / #F3C78EEstados pendientes, procesos en espera, alertas moderadas.No usar para éxito o error.Representa precaución o espera.Información (Info)$info – Azul claro#1E90FFEstados activos/en curso, mensajes informativos, acciones neutrales No usar en éxito o error.Transmite acción o proceso activo.ComplementariosAzul estándar / Índigo / Morado / Rosa / Cian / Café#2361CE, #4F46E5, #7C3AED, #EF4683, #63B1BD, #B9A084Gráficos comparativos, ilustraciones, componentes externos.No usar para estados principales o identidad institucional.Aplicación restringida y opcional.
+
+
+
+
+
+8.0. Proyectos externos al CETAM
+Para los proyectos desarrollados para clientes o entidades externas al CETAM, la definición de la interfaz de usuario seguirá los lineamientos, colores y componentes acordados con cada cliente, siempre que mantengan una estructura clara, accesible y adaptable.
+En estos casos, la plantilla base podrá ser reemplazada o modificada conforme a los requerimientos del cliente, manteniendo las buenas prácticas de diseño, usabilidad y consistencia visual establecidas en este manual.
+
+
+
+
+
+Manual de Programación Flutter
+Código: CETAM-MPF-005Centro de Desarrollo Tecnológico Aplicado de México
+(CETAM)Versión: 3
+
+2
+
+
+
+Manual de Programación Flutter
+
+Centro de Desarrollo Tecnológico Aplicado de México
+
+

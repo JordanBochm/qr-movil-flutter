@@ -195,8 +195,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get drawer_settings => 'Settings';
 
   @override
+  String get drawer_subscription => 'Subscription';
+
+  @override
+  String get drawer_logout_title => 'Logout';
+
+  @override
+  String get drawer_logout_message => 'Are you sure you want to logout?';
+
+  @override
+  String get drawer_app_name => 'Focus';
+
+  @override
   String get loading => 'Loading...';
 
   @override
   String get no_data => 'No data available';
+
+  @override
+  String get common_retry => 'Retry';
+
+  @override
+  String get common_apply => 'Apply';
+
+  @override
+  String get common_clear => 'Clear';
+
+  @override
+  String get common_filters => 'Filters';
+
+  @override
+  String get common_yes => 'Yes';
+
+  @override
+  String get common_no => 'No';
 }

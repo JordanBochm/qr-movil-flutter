@@ -470,6 +470,30 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get drawer_settings;
 
+  /// No description provided for @drawer_subscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get drawer_subscription;
+
+  /// No description provided for @drawer_logout_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get drawer_logout_title;
+
+  /// No description provided for @drawer_logout_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to logout?'**
+  String get drawer_logout_message;
+
+  /// No description provided for @drawer_app_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get drawer_app_name;
+
   /// No description provided for @loading.
   ///
   /// In en, this message translates to:
@@ -481,6 +505,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No data available'**
   String get no_data;
+
+  /// No description provided for @common_retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get common_retry;
+
+  /// No description provided for @common_apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get common_apply;
+
+  /// No description provided for @common_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get common_clear;
+
+  /// No description provided for @common_filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get common_filters;
+
+  /// No description provided for @common_yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get common_yes;
+
+  /// No description provided for @common_no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get common_no;
 }
 
 class _AppLocalizationsDelegate

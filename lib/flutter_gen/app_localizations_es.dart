@@ -196,8 +196,39 @@ class AppLocalizationsEs extends AppLocalizations {
   String get drawer_settings => 'Configuración';
 
   @override
+  String get drawer_subscription => 'Suscripción';
+
+  @override
+  String get drawer_logout_title => 'Cerrar Sesión';
+
+  @override
+  String get drawer_logout_message =>
+      '¿Estás seguro de que deseas cerrar sesión?';
+
+  @override
+  String get drawer_app_name => 'Focus';
+
+  @override
   String get loading => 'Cargando...';
 
   @override
   String get no_data => 'No hay datos disponibles';
+
+  @override
+  String get common_retry => 'Reintentar';
+
+  @override
+  String get common_apply => 'Aplicar';
+
+  @override
+  String get common_clear => 'Limpiar';
+
+  @override
+  String get common_filters => 'Filtros';
+
+  @override
+  String get common_yes => 'Sí';
+
+  @override
+  String get common_no => 'No';
 }

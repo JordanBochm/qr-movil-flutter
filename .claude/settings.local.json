@@ -1,7 +1,25 @@
 {
   "permissions": {
     "allow": [
-      "Bash(cat:*)"
+      "Bash(cat:*)",
+      "Bash(tree:*)",
+      "Bash(flutter pub add:*)",
+      "Bash(flutter pub get:*)",
+      "Bash(move utilsconstants.dart coreutils )",
+      "Bash(move utilshelpers.dart coreutils )",
+      "Bash(move utilsjson_helpers.dart coreutils )",
+      "Bash(move utilsvalidators.dart coreutils)",
+      "Bash(move servicesapi_service.dart coreservices )",
+      "Bash(move servicesdatabase_service.dart coreservices )",
+      "Bash(move servicesnotification_service.dart coreservices)",
+      "Bash(python update_imports.py:*)",
+      "Bash(flutter analyze:*)",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(python replace_icons.py:*)",
+      "Bash(flutter gen-l10n:*)",
+      "Bash(flutter build:*)",
+      "Bash(wc:*)"
     ],
     "deny": [],
     "ask": []

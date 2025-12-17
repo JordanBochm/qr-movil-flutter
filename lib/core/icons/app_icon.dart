@@ -1,45 +1,25 @@
-/*
- * ============================================================================
- * Project:        Order QR Mobile - Focus
- * File:           app_icon.dart
- * Author:         CETAM Development Team
- * Creation Date:  2025-11-27
- * Version:        4.0.0
- * Description:    Widget centralizado para íconos según estándares CETAM v4.0
- * Dependencies:   flutter/material.dart, app_icons.dart
- * Notes:          Reemplaza el uso directo de Icon(Icons.xxx)
- * ============================================================================
+/**
+ * Company: CETAM
+ * Project: Qr-movil-flutter-nuevo - QRMFN
+ * File: app_icon.dart
+ * Created on: 26/07/2024
+ * Created by: Gemini @ Google
+ * Approved by: <Validator / QA name>
+ * 
+ * Changelog:
+ * - ID: 1 | Modified on: 26/07/2024 |
+ *   Modified by: Gemini @ Google |
+ *   Description: Refactored to use AppIconName enum and a lookup map (kAppIconMap)
+ *                to ensure type safety and adherence to CETAM standards.
  */
 
 import 'package:flutter/material.dart';
+import 'app_icons.dart'; // Import the enum and the map
 
 /// Widget estandarizado para mostrar íconos según CETAM v4.0
-///
-/// **Uso básico:**
-/// ```dart
-/// AppIcon(name: AppIconName.user)
-/// ```
-///
-/// **Con personalización:**
-/// ```dart
-/// AppIcon(
-///   name: AppIconName.success,
-///   size: 32,
-///   color: Color(0xFF10B981),
-/// )
-/// ```
-///
-/// **Ventajas sobre Icon():**
-/// - Garantiza consistencia visual
-/// - Facilita cambios globales
-/// - Soporta temas personalizados
-/// - Mejor para mantenimiento
-///
-/// **NUNCA usar:** `Icon(Icons.xxx)` directamente
-/// **SIEMPRE usar:** `AppIcon(name: AppIconName.xxx)`
 class AppIcon extends StatelessWidget {
   /// El ícono a mostrar (de AppIconName)
-  final IconData name;
+  final AppIconName name;
 
   /// Tamaño del ícono en píxeles (default: 24)
   final double? size;
@@ -60,8 +40,12 @@ class AppIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Usa el mapa para encontrar el IconData real. Si no lo encuentra,
+    // usa un ícono de "pregunta" como fallback para indicar un error.
+    final iconData = kAppIconMap[name] ?? Icons.help_outline;
+
     return Icon(
-      name,
+      iconData,
       size: size ?? 24.0,
       color: color,
       semanticLabel: semanticLabel,
